@@ -1,0 +1,36 @@
+/* Tide & Tally page shell: the game itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0b2233; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #1d4e63 0%, #0b2233 62%),
+    #0b2233;
+}
+#stage { width: min(1280px, 100vw); padding: 10px; }
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 3px #123a4d;
+  background: #79b5c9;
+  cursor: crosshair;
+  touch-action: none;
+}
+#fallback {
+  color: #b9d6e2;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 4px 0;
+  text-align: center;
+}
+@media (max-width: 640px) { #fallback { font-size: 12px; } }
+/* Deterministic demo scenes (?shot=…) fill the viewport exactly. */
+body.shot { display: block; background: #0b2233; }
+body.shot #stage { width: 1280px; padding: 0; }
+body.shot canvas#game { border-radius: 0; box-shadow: none; }
+body.shot #fallback { display: none; }
