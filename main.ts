@@ -1,3 +1,10 @@
+// Tide & Tally — handover for the make.fun best-fishing-game bounty.
+// This entrypoint packages my Lantern Bay fishing game: it copies the static
+// game/ build and the screenshots/ renders beside it into the output
+// directory, then writes dossier.json so the judge can score the day's catch.
+// The game itself lives entirely in game/ (no build step, no network calls);
+// everything below is the kit's copy-and-dossier logic, kept as-is.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -26,6 +33,7 @@ mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+console.log(`Tide & Tally: handing in game/ and screenshots/ (${readdirSync(join(out, 'screenshots')).join(', ')}) to ${out}`);
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game

@@ -7,7 +7,8 @@
 **One day on Lantern Bay. Dawn to dusk — how much is your day worth?**
 
 An original browser fishing game built for the
-[make.fun "Make the best fishing game" bounty](https://make.fun/c/best-fishing-game-20261213-1200).
+[make.fun "Make the best fishing game" bounty](https://make.fun/c/best-fishing-game-20261213-1200)
+([bounty page](https://make.fun/bounty/best-fishing-game-20261213-1200)).
 No build step, no network requests, no image or audio assets: every fish,
 wave and sound is drawn or synthesised in code.
 
